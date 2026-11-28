@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Report a found item on the Sai University campus.">
+  <title>Report Found Item | Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">Campus <span>Lost &amp; Found</span></a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="search.html">Search Items</a></li>
+          <li><a href="report-lost.html">Report Lost</a></li>
+          <li><a href="report-found.html" class="active">Report Found</a></li>
+          <span id="auth-nav" class="nav-links"></span>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="form-card">
+      <h1>Report a Found Item</h1>
+      <p class="form-subtitle">Help return a lost item to its rightful owner by posting where you found it.</p>
+
+      <div id="report-alert" class="alert" role="alert"></div>
+      <div id="match-alert-box" class="alert" role="status"></div>
+
+      <form id="report-item-form" enctype="multipart/form-data">
+        <input type="hidden" name="type" value="Found">
+
+        <div class="form-group">
+          <label for="title">Item Name</label>
+          <input type="text" id="title" name="title" required placeholder="e.g. Black HP Laptop Charger">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+            <option value="">Select Category</option>
+            <option value="Electronics">Electronics</option>
+            <option value="ID Cards">ID Cards</option>
+            <option value="Books & Notes">Books &amp; Notes</option>
+            <option value="Bags & Wallets">Bags &amp; Wallets</option>
+            <option value="Keys">Keys</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="location">Location Found</label>
+            <select id="location" name="location" required>
+            <option value="">Select Campus Building</option>
+            <option value="Central Library">Central Library</option>
+            <option value="Academic Block A">Academic Block A</option>
+            <option value="Academic Block B">Academic Block B</option>
+            <option value="Computer Lab">Computer Lab</option>
+            <option value="Campus Cafeteria">Campus Cafeteria</option>
+            <option value="Main Auditorium">Main Auditorium</option>
+            <option value="Sports Complex">Sports Complex</option>
+            <option value="Hostel Block">Hostel Block</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Date Found</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="image">Optional Image</label>
+            <input type="file" id="image" name="image" accept="image/*">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="4" required placeholder="Describe the item without revealing secret details that help verify ownership..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Found Report</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Campus Lost &amp; Found Portal | Sai University</p>
+      <p>Web Technology &amp; Internet Programming Project</p>
+    </div>
+  </footer>
+  <script type="module" src="js/items.js"></script>
+</body>
+</html>

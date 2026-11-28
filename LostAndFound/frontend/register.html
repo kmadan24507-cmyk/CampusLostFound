@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a student account on the Campus Lost and Found Portal.">
+  <title>Register | Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">Campus <span>Lost &amp; Found</span></a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="search.html">Search Items</a></li>
+          <li><a href="report-lost.html">Report Lost</a></li>
+          <li><a href="report-found.html">Report Found</a></li>
+          <span id="auth-nav" class="nav-links"></span>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="form-card">
+      <h1>Create Student Account</h1>
+      <p class="form-subtitle">Register once to report lost or found items and track your claims.</p>
+
+      <div id="auth-alert" class="alert" role="alert"></div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Campus Email</label>
+          <input type="email" id="email" name="email" required placeholder="name@saiuniversity.edu.in">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentId">Student ID / Roll No.</label>
+            <input type="text" id="studentId" name="studentId" placeholder="e.g. SU2025CS042">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required minlength="6" placeholder="Min 6 characters">
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6" placeholder="Re-enter password">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+      </form>
+
+      <p style="margin-top: 16px; text-align: center; font-size: 0.92rem;">
+        Already registered? <a href="login.html">Log in here</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Campus Lost &amp; Found Portal | Sai University</p>
+      <p>Web Technology &amp; Internet Programming Project</p>
+    </div>
+  </footer>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

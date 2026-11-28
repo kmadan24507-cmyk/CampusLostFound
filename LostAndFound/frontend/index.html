@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Campus Lost and Found Portal for Sai University students to report, search, and claim lost belongings.">
+  <title>Campus Lost &amp; Found Portal | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">Campus <span>Lost &amp; Found</span></a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="search.html">Search Items</a></li>
+          <li><a href="report-lost.html">Report Lost</a></li>
+          <li><a href="report-found.html">Report Found</a></li>
+          <span id="auth-nav" class="nav-links"></span>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Lost Something on Campus? Find It Faster.</h1>
+      <p>Report lost belongings, post items you found around campus, and submit verified recovery claims all in one place.</p>
+      <div class="hero-actions">
+        <a href="report-lost.html" class="btn btn-light">Report Lost Item</a>
+        <a href="report-found.html" class="btn btn-secondary">Report Found Item</a>
+      </div>
+      <form id="hero-search-form" class="hero-search" role="search">
+        <input type="text" id="hero-keyword" placeholder="Search by item name, location, or description..." aria-label="Search campus items">
+        <button type="submit" class="btn btn-secondary">Search</button>
+      </form>
+    </section>
+
+    <section class="stats-grid" aria-label="Portal Statistics">
+      <div class="stat-card">
+        <div class="stat-label">Total Listings</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lost Reports</div>
+        <div class="stat-value" id="stat-lost">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Found Reports</div>
+        <div class="stat-value" id="stat-found">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Items Resolved</div>
+        <div class="stat-value" id="stat-resolved">0</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>Recently Reported Items</h2>
+        <a href="search.html" class="btn btn-outline btn-sm">View All &amp; Filter</a>
+      </div>
+      <div id="recent-items-grid" class="items-grid">
+        <div class="empty-state">Loading recent campus listings...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Campus Lost &amp; Found Portal | Sai University</p>
+      <p>Web Technology &amp; Internet Programming Project</p>
+    </div>
+  </footer>
+  <script type="module" src="js/items.js"></script>
+</body>
+</html>

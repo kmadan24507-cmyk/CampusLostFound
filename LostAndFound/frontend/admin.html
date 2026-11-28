@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin dashboard for managing campus lost and found items and claims.">
+  <title>Admin Dashboard | Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">Campus <span>Lost &amp; Found</span></a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="search.html">Search Items</a></li>
+          <li><a href="report-lost.html">Report Lost</a></li>
+          <li><a href="report-found.html">Report Found</a></li>
+          <span id="auth-nav" class="nav-links"></span>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h1>Admin Dashboard</h1>
+      <span class="badge badge-open">Administrator Panel</span>
+    </div>
+
+    <div id="admin-alert" class="alert" role="alert"></div>
+
+    <section class="stats-grid" aria-label="Admin Statistics">
+      <div class="stat-card">
+        <div class="stat-label">Total Items</div>
+        <div class="stat-value" id="admin-total-items">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Open Items</div>
+        <div class="stat-value" id="admin-open-items">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending Claims</div>
+        <div class="stat-value" id="admin-pending-claims">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Resolved Items</div>
+        <div class="stat-value" id="admin-resolved-items">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Registered Users</div>
+        <div class="stat-value" id="admin-total-users">0</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>Manage Claims</h2>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Claimant</th>
+              <th>Proof Description</th>
+              <th>Contact</th>
+              <th>Status</th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+          <tbody id="admin-claims-body">
+            <tr><td colspan="6">Loading claims...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>Manage All Campus Listings</h2>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Item Name</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Update / Delete</th>
+            </tr>
+          </thead>
+          <tbody id="admin-items-body">
+            <tr><td colspan="6">Loading items...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Campus Lost &amp; Found Portal | Sai University</p>
+      <p>Web Technology &amp; Internet Programming Project</p>
+    </div>
+  </footer>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

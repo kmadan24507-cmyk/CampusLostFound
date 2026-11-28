@@ -1,0 +1,163 @@
+{
+  "info": {
+    "name": "Campus Lost and Found Portal API Tests",
+    "description": "10 REST API test cases for Sai University Web Technology Individual Project.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "itemId",
+      "value": ""
+    },
+    {
+      "key": "claimId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check (GET)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "2. Register New Student (POST - Success)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"teststudent@saiuniversity.edu.in\",\n  \"password\": \"password123\",\n  \"studentId\": \"SU2025CS999\",\n  \"phone\": \"9998887776\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "3. Register Invalid Input (POST - 400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Incomplete User\",\n  \"email\": \"bad@saiuniversity.edu.in\",\n  \"password\": \"123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "4. Login Student (POST - Sets Session Cookie)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"madan@saiuniversity.edu.in\",\n  \"password\": \"student123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "5. Unauthorized Admin Access as Student (GET - 403 Forbidden)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/stats"
+      }
+    },
+    {
+      "name": "6. Create Lost Item (POST - 201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Dell Wireless Mouse\",\n  \"type\": \"Lost\",\n  \"category\": \"Electronics\",\n  \"description\": \"Black Dell mouse left near desk 12.\",\n  \"location\": \"Computer Lab\",\n  \"date\": \"2026-11-28\"\n}"
+        },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "7. Get All Items with Filter & Date Sort (GET - 200 OK)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items?category=Electronics&sort=date_desc"
+      }
+    },
+    {
+      "name": "8. Update Item Status (PUT - 200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Resolved\"\n}"
+        },
+        "url": "{{baseUrl}}/api/items/{{itemId}}"
+      }
+    },
+    {
+      "name": "9. Submit Claim (POST - 201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemId\": \"{{itemId}}\",\n  \"proofDescription\": \"It has my initials written under the battery cover.\",\n  \"contactInfo\": \"madan@saiuniversity.edu.in\"\n}"
+        },
+        "url": "{{baseUrl}}/api/claims"
+      }
+    },
+    {
+      "name": "10. Login as Admin & Approve Claim (PATCH - 200 OK)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Approved\",\n  \"adminNote\": \"Verified in person at Student Affairs desk.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/admin/claims/{{claimId}}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and filter lost and found items across campus buildings.">
+  <title>Search Items | Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">Campus <span>Lost &amp; Found</span></a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="search.html" class="active">Search Items</a></li>
+          <li><a href="report-lost.html">Report Lost</a></li>
+          <li><a href="report-found.html">Report Found</a></li>
+          <span id="auth-nav" class="nav-links"></span>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h1>Search &amp; Filter Listings</h1>
+      <span id="results-count" style="color: var(--muted); font-weight: 600;"></span>
+    </div>
+
+    <div id="search-alert" class="alert" role="alert"></div>
+
+    <form id="filter-form" class="filter-bar">
+      <div class="form-group" style="margin-bottom: 0;">
+        <label for="filter-keyword">Keyword</label>
+        <input type="text" id="filter-keyword" placeholder="Calculator, ID card, bag...">
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label for="filter-type">Listing Type</label>
+        <select id="filter-type">
+          <option value="All">All Types</option>
+          <option value="Lost">Lost</option>
+          <option value="Found">Found</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label for="filter-category">Category</label>
+        <select id="filter-category">
+          <option value="All">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="ID Cards">ID Cards</option>
+          <option value="Books & Notes">Books &amp; Notes</option>
+          <option value="Bags & Wallets">Bags &amp; Wallets</option>
+          <option value="Keys">Keys</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label for="filter-location">Campus Building</label>
+        <select id="filter-location">
+          <option value="All">All Buildings</option>
+          <option value="Central Library">Central Library</option>
+          <option value="Academic Block A">Academic Block A</option>
+          <option value="Academic Block B">Academic Block B</option>
+          <option value="Computer Lab">Computer Lab</option>
+          <option value="Campus Cafeteria">Campus Cafeteria</option>
+          <option value="Main Auditorium">Main Auditorium</option>
+          <option value="Sports Complex">Sports Complex</option>
+          <option value="Hostel Block">Hostel Block</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label for="filter-sort">Sort By Date</label>
+        <select id="filter-sort">
+          <option value="date_desc">Newest First</option>
+          <option value="date_asc">Oldest First</option>
+        </select>
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button type="submit" class="btn btn-primary" style="flex: 1;">Apply</button>
+        <button type="button" id="reset-filters" class="btn btn-outline">Reset</button>
+      </div>
+    </form>
+
+    <section id="search-results-grid" class="items-grid">
+      <div class="empty-state">Loading listings...</div>
+    </section>
+  </main>
+
+  <!-- Claim Submission Modal -->
+  <div id="claim-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="claim-modal-heading">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="claim-modal-heading">Submit Claim</h2>
+        <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <p style="margin-bottom: 12px; color: var(--muted);">
+        Claiming item: <strong id="claim-item-title"></strong>
+      </p>
+      <div id="claim-modal-alert" class="alert" role="alert"></div>
+      <form id="claim-form">
+        <input type="hidden" id="claim-item-id">
+        <div class="form-group">
+          <label for="claim-proof">Proof of Ownership</label>
+          <textarea id="claim-proof" rows="3" required placeholder="Describe unique marks, contents, or details to verify ownership..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="claim-contact">Your Contact Info (Phone / Email)</label>
+          <input type="text" id="claim-contact" required placeholder="e.g. 9876543210 or campus email">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Claim Request</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Campus Lost &amp; Found Portal | Sai University</p>
+      <p>Web Technology &amp; Internet Programming Project</p>
+    </div>
+  </footer>
+  <script type="module" src="js/search.js"></script>
+</body>
+</html>
